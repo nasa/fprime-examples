@@ -27,7 +27,10 @@ jobs:
           submodules: recursive
 
       - name: "Set up F Prime environment"
-        run: pip3 install --break-system-packages -U setuptools -r https://raw.githubusercontent.com/nasa/fprime/devel/requirements.txt
+        run: |
+          # crcmod builds from an sdist that needs distutils, provided by setuptools on Python 3.12+
+          pip3 install --break-system-packages -U setuptools
+          pip3 install --break-system-packages -U -r https://raw.githubusercontent.com/nasa/fprime/devel/requirements.txt
 
       - name: "Build & UTs"
         uses: fprime-community/project-builder@main
