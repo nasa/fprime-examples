@@ -60,8 +60,12 @@ jobs:
           submodules: true
           fetch-depth: 0
           filter: blob:none
-      - name: "Trust the workspace (container user differs from the checkout owner)"
-        run: git config --global --add safe.directory '*'
+      - name: "Prepare builder container"
+        run: |
+          # Container user differs from the checkout owner
+          git config --global --add safe.directory '*'
+          # The image's package lists are stale; refresh them so the toolchain setup can install ccache
+          sudo apt-get update
         shell: bash
       - name: "Setup F´ toolchain"
         uses: nasa/fprime-actions/setup@devel
@@ -110,8 +114,12 @@ jobs:
           submodules: true
           fetch-depth: 0
           filter: blob:none
-      - name: "Trust the workspace (container user differs from the checkout owner)"
-        run: git config --global --add safe.directory '*'
+      - name: "Prepare builder container"
+        run: |
+          # Container user differs from the checkout owner
+          git config --global --add safe.directory '*'
+          # The image's package lists are stale; refresh them so the toolchain setup can install ccache
+          sudo apt-get update
         shell: bash
       - name: "Setup F´ toolchain"
         uses: nasa/fprime-actions/setup@devel
