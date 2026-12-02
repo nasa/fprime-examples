@@ -37,12 +37,6 @@ jobs:
   build:
     name: "Build"
     runs-on: ubuntu-22.04
-    # Builder image provides OpenCV; its Python is Debian-managed, so pip must not try to replace system packages
-    container:
-      image: ghcr.io/fprime-community/fprime-examples-builder:latest
-    env:
-      PIP_BREAK_SYSTEM_PACKAGES: "1"
-      PIP_IGNORE_INSTALLED: "1"
     steps:
       - name: "Setup output-cleaner"
         uses: nasa/fprime-actions/output-cleaner@devel
@@ -60,12 +54,8 @@ jobs:
           submodules: true
           fetch-depth: 0
           filter: blob:none
-      - name: "Prepare builder container"
-        run: |
-          # Container user differs from the checkout owner
-          git config --global --add safe.directory '*'
-          # The image's package lists are stale; refresh them so the toolchain setup can install ccache
-          sudo apt-get update
+      - name: "Install OpenCV"
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libopencv-dev
         shell: bash
       - name: "Setup F´ toolchain"
         uses: nasa/fprime-actions/setup@devel
@@ -91,12 +81,6 @@ jobs:
   unit-tests:
     name: "Unit Tests"
     runs-on: ubuntu-22.04
-    # Builder image provides OpenCV; its Python is Debian-managed, so pip must not try to replace system packages
-    container:
-      image: ghcr.io/fprime-community/fprime-examples-builder:latest
-    env:
-      PIP_BREAK_SYSTEM_PACKAGES: "1"
-      PIP_IGNORE_INSTALLED: "1"
     steps:
       - name: "Setup output-cleaner"
         uses: nasa/fprime-actions/output-cleaner@devel
@@ -114,12 +98,8 @@ jobs:
           submodules: true
           fetch-depth: 0
           filter: blob:none
-      - name: "Prepare builder container"
-        run: |
-          # Container user differs from the checkout owner
-          git config --global --add safe.directory '*'
-          # The image's package lists are stale; refresh them so the toolchain setup can install ccache
-          sudo apt-get update
+      - name: "Install OpenCV"
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libopencv-dev
         shell: bash
       - name: "Setup F´ toolchain"
         uses: nasa/fprime-actions/setup@devel
