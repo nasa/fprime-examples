@@ -37,6 +37,12 @@ jobs:
   build:
     name: "Build"
     runs-on: ubuntu-22.04
+    # Builder image provides OpenCV; its Python is Debian-managed, so pip must not try to replace system packages
+    container:
+      image: ghcr.io/fprime-community/fprime-examples-builder:latest
+    env:
+      PIP_BREAK_SYSTEM_PACKAGES: "1"
+      PIP_IGNORE_INSTALLED: "1"
     steps:
       - name: "Setup output-cleaner"
         uses: nasa/fprime-actions/output-cleaner@devel
@@ -61,7 +67,7 @@ jobs:
           ccache: ${{ github.event_name != 'workflow_dispatch' }}
       - name: "Generate build cache"
         working-directory: FlightExamples
-        run: fprime-util generate 2>&1 | output-cleaner
+        run: fprime-util generate -DFPRIME_EXAMPLES_USE_OPENCV=ON 2>&1 | output-cleaner
         shell: bash
       - name: "Build"
         working-directory: FlightExamples
@@ -78,6 +84,12 @@ jobs:
   unit-tests:
     name: "Unit Tests"
     runs-on: ubuntu-22.04
+    # Builder image provides OpenCV; its Python is Debian-managed, so pip must not try to replace system packages
+    container:
+      image: ghcr.io/fprime-community/fprime-examples-builder:latest
+    env:
+      PIP_BREAK_SYSTEM_PACKAGES: "1"
+      PIP_IGNORE_INSTALLED: "1"
     steps:
       - name: "Setup output-cleaner"
         uses: nasa/fprime-actions/output-cleaner@devel
@@ -102,7 +114,7 @@ jobs:
           ccache: ${{ github.event_name != 'workflow_dispatch' }}
       - name: "Generate UT build cache"
         working-directory: FlightExamples
-        run: fprime-util generate --ut 2>&1 | output-cleaner
+        run: fprime-util generate --ut -DFPRIME_EXAMPLES_USE_OPENCV=ON 2>&1 | output-cleaner
         shell: bash
       - name: "Build UTs"
         working-directory: FlightExamples
