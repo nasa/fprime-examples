@@ -60,6 +60,9 @@ jobs:
           submodules: true
           fetch-depth: 0
           filter: blob:none
+      - name: "Trust the workspace (container user differs from the checkout owner)"
+        run: git config --global --add safe.directory '*'
+        shell: bash
       - name: "Setup F´ toolchain"
         uses: nasa/fprime-actions/setup@devel
         with:
@@ -107,6 +110,9 @@ jobs:
           submodules: true
           fetch-depth: 0
           filter: blob:none
+      - name: "Trust the workspace (container user differs from the checkout owner)"
+        run: git config --global --add safe.directory '*'
+        shell: bash
       - name: "Setup F´ toolchain"
         uses: nasa/fprime-actions/setup@devel
         with:
