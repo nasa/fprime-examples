@@ -98,6 +98,8 @@ telemetry packets Packets {
     DataProducts.dpBufferManager.EmptyBuffs
 
     DataProducts.dpBufferAccumulator.BA_NumQueuedBuffers
+    DataProducts.dpBufferAccumulator.BA_NumOutstandingBuffers
+    DataProducts.dpBufferAccumulator.BA_DrainLimit
   }
 
   packet Sine id 21 group 3 {
